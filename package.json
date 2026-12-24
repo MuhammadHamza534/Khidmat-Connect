@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "lucide-react": "^0.525.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "description": "Khidmat Connect \u2014 fair, trackable food and welfare help for Karachi. CodeStorm Karachi, Saylani IT.",
+  "name": "khidmat-connect",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "type": "module"
+}
