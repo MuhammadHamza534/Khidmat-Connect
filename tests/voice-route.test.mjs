@@ -33,7 +33,7 @@ test("client warms salam and first question on page load", () => {
 test("voice is restored to the pre-animation version Muhammad confirmed was good", () => {
   // Gemini TTS receives the Roman Urdu text exactly as written. Converting
   // it to Urdu script / aeraab garbled the salam ("ila sima ula").
-  assert.match(page, /body: JSON\.stringify\(\{ text \}\)/);
+  assert.match(page, /body: JSON\.stringify\(\{ text: TTS_TEXT_OVERRIDES\[text\] \|\| text \}\)/);
   assert.doesNotMatch(page, /spokenScriptFor/);
   assert.doesNotMatch(page, /Assalaamu/);
   assert.match(page, /السلام علیکم۔ میں خدمت/);
@@ -49,4 +49,13 @@ test("old voice is pinned so leftover env lines cannot change it", () => {
   assert.doesNotMatch(route, /GEMINI_TTS_VOICE|GEMINI_TTS_MODEL/);
   assert.match(route, /voiceName: "Kore"/);
   assert.match(route, /kore-lite-first-v2/);
+});
+
+test("only the first sentence spelling is adjusted for TTS", () => {
+  assert.match(page, /"Assalaam u Alaikum\. Main Khidmat Connect hoon\./);
+  assert.match(page, /"Assalaam u Alaikum\. Khidmat Connect mein khush amdeed\."/);
+  // Screen/guide text itself is unchanged.
+  assert.match(page, /"Assalam u Alaikum\. Main Khidmat Connect hun\. Sharm ki koi baat nahi\./);
+  const overrides = page.slice(page.indexOf("const TTS_TEXT_OVERRIDES"), page.indexOf("const URDU_SCRIPT_FALLBACK"));
+  assert.equal((overrides.match(/Assalaam/g) || []).length, 2);
 });

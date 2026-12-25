@@ -311,6 +311,17 @@ export default function Home({ initialView = "home" } = {}) {
     "Ye aap ki darkhwast hai. Main isay bol kar suna rahi hun.",
     "Aakhri dafa dekh lein. Sab theek hai to bol dein: Manzoor, bhej dein. Badalna ho to bol dein: Badlein.",
   ];
+  // TTS-only spelling for the first sentence only (25 Dec 2026): Muhammad
+  // confirmed every other sentence sounds correct, only the opening
+  // "Assalam u Alaikum. Main Khidmat Connect hun" had the wrong lahja.
+  // Longer vowels (Assalaam, hoon) guide Gemini to the correct Urdu
+  // pronunciation. Screen text and all other sentences stay unchanged.
+  const TTS_TEXT_OVERRIDES = {
+    "Assalam u Alaikum. Khidmat Connect mein khush amdeed.":
+      "Assalaam u Alaikum. Khidmat Connect mein khush amdeed.",
+    "Assalam u Alaikum. Main Khidmat Connect hun. Sharm ki koi baat nahi. Pehle batayein, kis cheez ki madad chahiye: khana rashan, dawa, sehat, ya aur madad?":
+      "Assalaam u Alaikum. Main Khidmat Connect hoon. Sharm ki koi baat nahi. Pehle batayein, kis cheez ki madad chahiye: khana rashan, dawa, sehat, ya aur madad?",
+  };
   const URDU_SCRIPT_FALLBACK = {
     "Assalam u Alaikum. Khidmat Connect mein khush amdeed.":
       "السلام علیکم۔ خدمت کنیکٹ میں خوش آمدید۔",
@@ -362,7 +373,7 @@ export default function Home({ initialView = "home" } = {}) {
         res = await fetch("/api/voice", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text }),
+          body: JSON.stringify({ text: TTS_TEXT_OVERRIDES[text] || text }),
           signal: controller.signal,
         });
       } finally {
