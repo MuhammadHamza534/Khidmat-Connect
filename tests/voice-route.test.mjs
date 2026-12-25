@@ -44,3 +44,9 @@ test("voice is restored to the pre-animation version Muhammad confirmed was good
   const modelList = route.slice(route.indexOf("const TTS_MODELS"), route.indexOf("const DEAD_TTS_MODELS"));
   assert.ok(modelList.indexOf("gemini-3.8-flash-lite-tts") < modelList.indexOf("gemini-3.8-flash-tts"));
 });
+
+test("old voice is pinned so leftover env lines cannot change it", () => {
+  assert.doesNotMatch(route, /GEMINI_TTS_VOICE|GEMINI_TTS_MODEL/);
+  assert.match(route, /voiceName: "Kore"/);
+  assert.match(route, /kore-lite-first-v2/);
+});

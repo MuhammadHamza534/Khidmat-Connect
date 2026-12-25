@@ -22,9 +22,6 @@ globalThis.__khidmatVoiceCache = voiceCache;
 const voiceFailure = globalThis.__khidmatVoiceFailure || { until: 0, detail: "" };
 globalThis.__khidmatVoiceFailure = voiceFailure;
 
-// Restored to the pre-animation order Muhammad confirmed sounded good:
-// lite model first, full model as fallback. Do not reorder or change the
-// voice/style below without his A/B listen first.
 const TTS_MODELS = [
   "gemini-3.8-flash-lite-tts",
   "gemini-3.8-flash-tts",
@@ -38,8 +35,10 @@ const DEAD_TTS_MODELS = new Set([
 ]);
 
 function ttsModels() {
-  return [...new Set([process.env.GEMINI_TTS_MODEL, ...TTS_MODELS].filter(Boolean))]
-    .filter((model) => !DEAD_TTS_MODELS.has(model));
+  // Pinned to the pre-animation pair, lite first. A leftover model/voice
+  // line in .env.local must never change the voice Muhammad confirmed
+  // was good, so env overrides are intentionally ignored here.
+  return [...TTS_MODELS];
 }
 
 const URDU_STYLE =
@@ -79,7 +78,7 @@ async function callGeminiTts(model, text, apiKey, { withLanguageCode = true } = 
   const speechConfig = {
     voiceConfig: {
       prebuiltVoiceConfig: {
-        voiceName: process.env.GEMINI_TTS_VOICE || "Kore",
+        voiceName: "Kore",
       },
     },
   };
@@ -144,7 +143,7 @@ export async function GET() {
   return NextResponse.json({
     geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
     ttsModels: ttsModels(),
-    voice: process.env.GEMINI_TTS_VOICE || "Kore",
+    voice: "Kore",
     languageCode: "ur-PK",
     cachedPhrases: voiceCache.size,
     lastFailure: voiceFailure.until > Date.now() ? voiceFailure.detail : "",
@@ -166,7 +165,8 @@ export async function POST(request) {
 
   // Already-generated phrases cost nothing and must stay instant, including
   // the page-load warm-up requests, so they bypass the rate limit.
-  const cached = voiceCache.get(text);
+  const cacheKey = `kore-lite-first-v2|${text}`;
+  const cached = voiceCache.get(cacheKey);
   if (cached) {
     return new NextResponse(cached.audio, {
       headers: { "Content-Type": cached.contentType, "Cache-Control": "no-store" },
@@ -210,7 +210,7 @@ export async function POST(request) {
         result = await callGeminiTts(model, text, apiKey, { withLanguageCode: false });
       }
       if (voiceCache.size > 40) voiceCache.delete(voiceCache.keys().next().value);
-      voiceCache.set(text, result);
+      voiceCache.set(cacheKey, result);
       voiceFailure.until = 0;
       voiceFailure.detail = "";
       return new NextResponse(result.audio, {

@@ -330,14 +330,6 @@ export default function Home({ initialView = "home" } = {}) {
       "یہ آپ کی درخواست ہے۔ میں اسے بول کر سنا رہی ہوں۔",
     "Aakhri dafa dekh lein. Sab theek hai to bol dein: Manzoor, bhej dein. Badalna ho to bol dein: Badlein.":
       "آخری جائزہ ہے۔ سب ٹھیک ہے تو بول دیں: منظور، بھیج دیں۔ بدلنا ہو تو بول دیں: بدلیں۔",
-    "Ab apna mobile number ahista ahista ek ek number karke bol dein.":
-      "اب اپنا موبائل نمبر آہستہ آہستہ، ایک ایک نمبر کر کے بول دیں۔",
-    "Theek hai. Teen minute tak bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein.":
-      "ٹھیک ہے۔ تین منٹ تک بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں۔",
-    "Bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein.":
-      "بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں۔",
-    "Theek hai. Teen minute tak bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein, ya yehi button dobara daba dein.":
-      "ٹھیک ہے۔ تین منٹ تک بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں، یا یہی بٹن دوبارہ دبا دیں۔",
   };
   function ensureAudioContext() {
     try {
@@ -356,11 +348,6 @@ export default function Home({ initialView = "home" } = {}) {
     audioSourceRef.current = null;
     try { window.speechSynthesis?.cancel(); } catch { /* voice is a helper */ }
   }
-  // Voice restored to the version Muhammad confirmed was good before the
-  // animations patch: Gemini TTS receives the Roman Urdu text exactly as
-  // written here. Do NOT convert it to Urdu script or add aeraab/diacritics:
-  // that garbled the salam ("ila sima ula") on 25 Dec 2026. Urdu script is
-  // only for the browser-voice fallback below.
   function fetchVoiceRaw(text) {
     if (voiceRawCacheRef.current.has(text)) return voiceRawCacheRef.current.get(text);
     const gemini = geminiVoiceRef.current;
