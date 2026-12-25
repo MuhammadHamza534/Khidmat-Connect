@@ -330,6 +330,14 @@ export default function Home({ initialView = "home" } = {}) {
       "یہ آپ کی درخواست ہے۔ میں اسے بول کر سنا رہی ہوں۔",
     "Aakhri dafa dekh lein. Sab theek hai to bol dein: Manzoor, bhej dein. Badalna ho to bol dein: Badlein.":
       "آخری جائزہ ہے۔ سب ٹھیک ہے تو بول دیں: منظور، بھیج دیں۔ بدلنا ہو تو بول دیں: بدلیں۔",
+    "Ab apna mobile number ahista ahista ek ek number karke bol dein.":
+      "اب اپنا موبائل نمبر آہستہ آہستہ ایک ایک نمبر کر کے بول دیں۔",
+    "Theek hai. Teen minute tak bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein.":
+      "ٹھیک ہے۔ تین منٹ تک بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں۔",
+    "Bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein.":
+      "بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں۔",
+    "Theek hai. Teen minute tak bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein, ya yehi button dobara daba dein.":
+      "ٹھیک ہے۔ تین منٹ تک بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں، یا یہی بٹن دوبارہ دبا دیں۔",
   };
   function ensureAudioContext() {
     try {
@@ -348,6 +356,12 @@ export default function Home({ initialView = "home" } = {}) {
     audioSourceRef.current = null;
     try { window.speechSynthesis?.cancel(); } catch { /* voice is a helper */ }
   }
+  // Gemini TTS pronounces Urdu script far more correctly than Roman Urdu,
+  // which it tends to read with an English accent. Screen stays Roman Urdu;
+  // only the spoken text is converted.
+  function spokenScriptFor(text) {
+    return URDU_SCRIPT_FALLBACK[text] || romanUrduToUrduScript(text);
+  }
   function fetchVoiceRaw(text) {
     if (voiceRawCacheRef.current.has(text)) return voiceRawCacheRef.current.get(text);
     const gemini = geminiVoiceRef.current;
@@ -362,7 +376,7 @@ export default function Home({ initialView = "home" } = {}) {
         res = await fetch("/api/voice", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text }),
+          body: JSON.stringify({ text: spokenScriptFor(text) }),
           signal: controller.signal,
         });
       } finally {
@@ -419,7 +433,7 @@ export default function Home({ initialView = "home" } = {}) {
       const synth = window.speechSynthesis;
       if (!synth) return;
       synth.cancel();
-      const spokenText = URDU_SCRIPT_FALLBACK[text] || romanUrduToUrduScript(text);
+      const spokenText = spokenScriptFor(text);
       const voices = await waitForBrowserVoices(synth);
       const voice =
         voices.find((v) => v.lang?.toLowerCase() === "ur-pk") ||

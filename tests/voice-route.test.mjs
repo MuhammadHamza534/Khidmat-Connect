@@ -29,3 +29,11 @@ test("client warms salam and first question on page load", () => {
   assert.match(page, /warmVoice\(phrases\[0\]\);\s+warmVoice\(phrases\[1\]\);/);
   assert.match(page, /voiceRawCacheRef/);
 });
+
+test("client sends Urdu script to Gemini TTS for correct pronunciation", () => {
+  assert.match(page, /spokenScriptFor\(text\)/);
+  assert.match(page, /السلام علیکم/);
+  assert.match(route, /native Pakistani Urdu/);
+  const modelList = route.slice(route.indexOf("const TTS_MODELS"), route.indexOf("const DEAD_TTS_MODELS"));
+  assert.ok(modelList.indexOf("gemini-3.8-flash-tts") < modelList.indexOf("gemini-3.8-flash-lite-tts"));
+});

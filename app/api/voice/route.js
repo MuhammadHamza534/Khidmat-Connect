@@ -22,9 +22,11 @@ globalThis.__khidmatVoiceCache = voiceCache;
 const voiceFailure = globalThis.__khidmatVoiceFailure || { until: 0, detail: "" };
 globalThis.__khidmatVoiceFailure = voiceFailure;
 
+// Full-quality model first: Urdu pronunciation matters more than the
+// small speed gain of the lite model. Lite stays as the fallback.
 const TTS_MODELS = [
-  "gemini-3.8-flash-lite-tts",
   "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
 ];
 
 // Ignore these if an old .env.local still names one: Google shut them down.
@@ -40,10 +42,12 @@ function ttsModels() {
 }
 
 const URDU_STYLE =
-  "Warm, respectful Pakistani Urdu (ur-PK) welfare assistant speaking to a worried family in Karachi. " +
-  "The transcript is written in Roman Urdu: pronounce every word as natural Pakistani Urdu, never with an English accent. " +
-  "Say Assalam u Alaikum with correct Urdu pronunciation. Clear words, medium pace, small natural pauses between sentences, " +
-  "gentle human warmth, and a kind questioning tone. Read names, areas and numbers clearly in Urdu.";
+  "You are a native Pakistani Urdu speaker from Karachi, a warm and respectful female welfare assistant " +
+  "speaking gently to a worried family. The transcript is written in Urdu script. Pronounce every word " +
+  "with correct native Pakistani Urdu pronunciation, proper zabar, zer and pesh, and natural Urdu " +
+  "intonation. Never use an English, Hindi or Arabic accent. Say the salam with correct Urdu " +
+  "pronunciation. Speak slowly and clearly, with small natural pauses between sentences, gentle human " +
+  "warmth, and a kind questioning tone. Read names, areas and numbers clearly in Urdu.";
 
 function pcmToWav(pcm, sampleRate = 24000) {
   const header = Buffer.alloc(44);
