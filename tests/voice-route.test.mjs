@@ -32,8 +32,14 @@ test("client warms salam and first question on page load", () => {
 
 test("client sends Urdu script to Gemini TTS for correct pronunciation", () => {
   assert.match(page, /spokenScriptFor\(text\)/);
-  assert.match(page, /السلام علیکم/);
+  assert.match(page, /اَلسَّلَامُ/);
   assert.match(route, /native Pakistani Urdu/);
   const modelList = route.slice(route.indexOf("const TTS_MODELS"), route.indexOf("const DEAD_TTS_MODELS"));
   assert.ok(modelList.indexOf("gemini-3.8-flash-tts") < modelList.indexOf("gemini-3.8-flash-lite-tts"));
+});
+
+test("salam carries full diacritics so the u is pronounced", () => {
+  assert.match(page, /اَلسَّلَامُ عَلَيْكُمْ/);
+  assert.match(route, /Assalaamu Alaikum/);
+  assert.match(route, /Sulafat/);
 });
