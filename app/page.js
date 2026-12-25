@@ -13,7 +13,7 @@ import {
   Search, LayoutDashboard, Building2, BookOpenCheck, ClipboardList,
   ShieldCheck, Sparkles, Clock3, Users, CheckCircle2, Circle, ArrowRight,
   TriangleAlert, Scale, Languages, CopyCheck, EyeOff, Warehouse, RotateCcw,
-  BadgeCheck, HeartHandshake, Timer, Filter, Mic, X, Volume2,
+  BadgeCheck, HeartHandshake, Timer, Filter, Mic, X, Volume2, Lock,
 } from "lucide-react";
 
 const CATEGORIES = [
@@ -1764,6 +1764,11 @@ export default function Home({ initialView = "home" } = {}) {
         <span><HandHeart size={16} /> Khidmat Connect — CodeStorm Karachi</span>
         <span>Next.js • React • Gemini AI ki Raaye • Insaf Score system</span>
         <span>AI mashwara deta hai. Faisla insaan karta hai. Madad sab se pehle sahi ghar tak.</span>
+        {view !== "dashboard" && (
+          <a className="staff-entry" href="/khidmat-staff-18siis6aad183wuhjlmr7i8i" aria-label="Staff login">
+            <Lock size={12} /> Staff
+          </a>
+        )}
       </footer>
     </div>
   );
