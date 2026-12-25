@@ -313,9 +313,9 @@ export default function Home({ initialView = "home" } = {}) {
   ];
   const URDU_SCRIPT_FALLBACK = {
     "Assalam u Alaikum. Khidmat Connect mein khush amdeed.":
-      "اَلسَّلَامُ عَلَيْكُمْ۔ خدمت کنیکٹ میں خوش آمدید۔",
+      "السلام علیکم۔ خدمت کنیکٹ میں خوش آمدید۔",
     "Assalam u Alaikum. Main Khidmat Connect hun. Sharm ki koi baat nahi. Pehle batayein, kis cheez ki madad chahiye: khana rashan, dawa, sehat, ya aur madad?":
-      "اَلسَّلَامُ عَلَيْكُمْ۔ میں خدمت کنیکٹ ہوں۔ شرم کی کوئی بات نہیں۔ پہلے بتائیں، کس چیز کی مدد چاہیے: کھانا راشن، دوا، صحت، یا اور مدد؟",
+      "السلام علیکم۔ میں خدمت کنیکٹ ہوں۔ شرم کی کوئی بات نہیں۔ پہلے بتائیں، کس چیز کی مدد چاہیے: کھانا راشن، دوا، صحت، یا اور مدد؟",
     "Ghar mein kul kitne afraad hain? Sirf number bol dein, masalan saat.":
       "گھر میں کل کتنے افراد ہیں؟ صرف نمبر بول دیں، مثلاً سات۔",
     "Madad kab chahiye? Bol dein: aaj hi, is haftay, ya is maheenay.":
@@ -356,12 +356,11 @@ export default function Home({ initialView = "home" } = {}) {
     audioSourceRef.current = null;
     try { window.speechSynthesis?.cancel(); } catch { /* voice is a helper */ }
   }
-  // Gemini TTS pronounces Urdu script far more correctly than Roman Urdu,
-  // which it tends to read with an English accent. Screen stays Roman Urdu;
-  // only the spoken text is converted.
-  function spokenScriptFor(text) {
-    return URDU_SCRIPT_FALLBACK[text] || romanUrduToUrduScript(text);
-  }
+  // Voice restored to the version Muhammad confirmed was good before the
+  // animations patch: Gemini TTS receives the Roman Urdu text exactly as
+  // written here. Do NOT convert it to Urdu script or add aeraab/diacritics:
+  // that garbled the salam ("ila sima ula") on 25 Dec 2026. Urdu script is
+  // only for the browser-voice fallback below.
   function fetchVoiceRaw(text) {
     if (voiceRawCacheRef.current.has(text)) return voiceRawCacheRef.current.get(text);
     const gemini = geminiVoiceRef.current;
@@ -376,7 +375,7 @@ export default function Home({ initialView = "home" } = {}) {
         res = await fetch("/api/voice", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: spokenScriptFor(text) }),
+          body: JSON.stringify({ text }),
           signal: controller.signal,
         });
       } finally {
@@ -433,7 +432,7 @@ export default function Home({ initialView = "home" } = {}) {
       const synth = window.speechSynthesis;
       if (!synth) return;
       synth.cancel();
-      const spokenText = spokenScriptFor(text);
+      const spokenText = URDU_SCRIPT_FALLBACK[text] || romanUrduToUrduScript(text);
       const voices = await waitForBrowserVoices(synth);
       const voice =
         voices.find((v) => v.lang?.toLowerCase() === "ur-pk") ||

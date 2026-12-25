@@ -30,16 +30,17 @@ test("client warms salam and first question on page load", () => {
   assert.match(page, /voiceRawCacheRef/);
 });
 
-test("client sends Urdu script to Gemini TTS for correct pronunciation", () => {
-  assert.match(page, /spokenScriptFor\(text\)/);
-  assert.match(page, /اَلسَّلَامُ/);
-  assert.match(route, /native Pakistani Urdu/);
-  const modelList = route.slice(route.indexOf("const TTS_MODELS"), route.indexOf("const DEAD_TTS_MODELS"));
-  assert.ok(modelList.indexOf("gemini-3.8-flash-tts") < modelList.indexOf("gemini-3.8-flash-lite-tts"));
-});
-
-test("salam carries full diacritics so the u is pronounced", () => {
-  assert.match(page, /اَلسَّلَامُ عَلَيْكُمْ/);
-  assert.match(route, /Assalaamu Alaikum/);
+test("voice is restored to the pre-animation version Muhammad confirmed was good", () => {
+  // Gemini TTS receives the Roman Urdu text exactly as written. Converting
+  // it to Urdu script / aeraab garbled the salam ("ila sima ula").
+  assert.match(page, /body: JSON\.stringify\(\{ text \}\)/);
+  assert.doesNotMatch(page, /spokenScriptFor/);
+  assert.doesNotMatch(page, /Assalaamu/);
+  assert.match(page, /السلام علیکم۔ میں خدمت/);
+  assert.match(route, /transcript is written in Roman Urdu/);
+  assert.match(route, /Say Assalam u Alaikum with correct Urdu pronunciation/);
+  assert.doesNotMatch(route, /Assalaamu|Sulafat/);
   assert.match(route, /"Kore"/);
+  const modelList = route.slice(route.indexOf("const TTS_MODELS"), route.indexOf("const DEAD_TTS_MODELS"));
+  assert.ok(modelList.indexOf("gemini-3.8-flash-lite-tts") < modelList.indexOf("gemini-3.8-flash-tts"));
 });
