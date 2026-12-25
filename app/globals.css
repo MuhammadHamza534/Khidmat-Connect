@@ -468,3 +468,28 @@ input:focus,select:focus,textarea:focus{transform:translateY(-1px)}
 @media(prefers-reduced-motion:reduce){
   .voice-orb,.dot,.bar span{animation:none!important}
 }
+
+/* ===== Horizontal-scroll fix (25 Dec 2026) =====
+   Nothing may widen the page: clip at the root, let every grid/flex
+   child shrink, and keep the top bar inside the viewport. */
+html,body{overflow-x:clip;max-width:100%}
+body{position:relative}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%}
+.topbar{max-width:100vw;flex-wrap:wrap}
+.nav{min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+main,footer{max-width:100%}
+.hero,.request-wrap,.analytics-grid,.steps,.problem-grid,.center-grid,.stat-grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:981px){
+  .hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+  .request-wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+}
+.hero>*,.request-wrap>*,.steps>*,.problem-grid>*,.center-grid>*,.stat-grid>*,.analytics-grid>*{min-width:0}
+.card,.form-card,.ai-card,.queue-card,.track-card,.center-card,.problem-card,.request-row,.guide-card,.welcome-card{max-width:100%}
+.form-grid,.cat-grid,.chip-row,.segment{min-width:0}
+.form-grid>*{min-width:0}
+input,select,textarea{max-width:100%;min-width:0}
+h1,h2,h3,p,span,strong,small{overflow-wrap:break-word}
+.voice-fab{max-width:calc(100vw - 24px)}
+.toast{max-width:calc(100vw - 24px)}
