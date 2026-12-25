@@ -41,5 +41,5 @@ test("client sends Urdu script to Gemini TTS for correct pronunciation", () => {
 test("salam carries full diacritics so the u is pronounced", () => {
   assert.match(page, /اَلسَّلَامُ عَلَيْكُمْ/);
   assert.match(route, /Assalaamu Alaikum/);
-  assert.match(route, /Sulafat/);
+  assert.match(route, /"Kore"/);
 });

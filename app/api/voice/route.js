@@ -46,7 +46,7 @@ const URDU_STYLE =
   "speaking gently to a worried family. The transcript is written in Urdu script. Pronounce every word " +
   "with correct native Pakistani Urdu pronunciation, proper zabar, zer and pesh, and natural Urdu " +
   "intonation. Never use an English, Hindi or Arabic accent. Say the salam with correct Urdu " +
-  "pronunciation: always say the full greeting \"Assalaamu Alaikum\" with a clear \"u\" sound between the two words, never \"Assalam Alaikum\". Pronounce every word fully and separately; never swallow vowels or merge words together. Speak slowly and clearly, with small natural pauses between sentences, gentle human " +
+  "pronunciation: always say the full greeting \"Assalaamu Alaikum\" with a clear \"u\" sound between the two words, never \"Assalam Alaikum\". Speak at a natural conversational pace, clearly and warmly, with small natural pauses between sentences, gentle human " +
   "warmth, and a kind questioning tone. Read names, areas and numbers clearly in Urdu.";
 
 function pcmToWav(pcm, sampleRate = 24000) {
@@ -80,7 +80,7 @@ async function callGeminiTts(model, text, apiKey, { withLanguageCode = true } = 
   const speechConfig = {
     voiceConfig: {
       prebuiltVoiceConfig: {
-        voiceName: process.env.GEMINI_TTS_VOICE || "Sulafat",
+        voiceName: process.env.GEMINI_TTS_VOICE || "Kore",
       },
     },
   };
@@ -145,7 +145,7 @@ export async function GET() {
   return NextResponse.json({
     geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
     ttsModels: ttsModels(),
-    voice: process.env.GEMINI_TTS_VOICE || "Sulafat",
+    voice: process.env.GEMINI_TTS_VOICE || "Kore",
     languageCode: "ur-PK",
     cachedPhrases: voiceCache.size,
     lastFailure: voiceFailure.until > Date.now() ? voiceFailure.detail : "",

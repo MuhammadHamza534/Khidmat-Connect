@@ -313,31 +313,31 @@ export default function Home({ initialView = "home" } = {}) {
   ];
   const URDU_SCRIPT_FALLBACK = {
     "Assalam u Alaikum. Khidmat Connect mein khush amdeed.":
-      "اَلسَّلَامُ عَلَيْكُمْ۔ خِدْمَت کَنِیکٹ میں خُوش آمَدِید۔",
+      "اَلسَّلَامُ عَلَيْكُمْ۔ خدمت کنیکٹ میں خوش آمدید۔",
     "Assalam u Alaikum. Main Khidmat Connect hun. Sharm ki koi baat nahi. Pehle batayein, kis cheez ki madad chahiye: khana rashan, dawa, sehat, ya aur madad?":
-      "اَلسَّلَامُ عَلَيْكُمْ۔ میں خِدْمَت کَنِیکٹ ہوں۔ شَرْم کی کوئی بات نہیں۔ پہلے بتائیں، کِس چیز کی مَدَد چاہیے: کھانا راشَن، دَوا، صِحَّت، یا اور مَدَد؟",
+      "اَلسَّلَامُ عَلَيْكُمْ۔ میں خدمت کنیکٹ ہوں۔ شرم کی کوئی بات نہیں۔ پہلے بتائیں، کس چیز کی مدد چاہیے: کھانا راشن، دوا، صحت، یا اور مدد؟",
     "Ghar mein kul kitne afraad hain? Sirf number bol dein, masalan saat.":
-      "گھر میں کُل کِتنے اَفْراد ہیں؟ صِرف نَمْبَر بول دیں، مَثَلاً سات۔",
+      "گھر میں کل کتنے افراد ہیں؟ صرف نمبر بول دیں، مثلاً سات۔",
     "Madad kab chahiye? Bol dein: aaj hi, is haftay, ya is maheenay.":
-      "مَدَد کب چاہیے؟ بول دیں: آج ہی، اِس ہفتے، یا اِس مہینے۔",
+      "مدد کب چاہیے؟ بول دیں: آج ہی، اس ہفتے، یا اس مہینے۔",
     "Ab ghar ki halat batayein. Jo jo baat sahi hai, woh bol dein. Ek se zyada bhi bol sakte hain: bachay, buzurg, bewa, bimari, hamla khatoon, ya akela akeli. Agar in mein se koi nahi, to bol dein: koi nahi. Jab baat mukammal ho jaye, bol dein: Agla.":
-      "اب گھر کی حالَت بتائیں۔ جو جو بات صَحِیح ہے، وہ بول دیں۔ ایک سے زِیادہ بھی بول سکتے ہیں: بَچّے، بُزُرگ، بَیْوہ، بِیماری، حامِلہ خاتُون، یا اَکیلا اَکیلی۔ اگر اِن میں سے کوئی نہیں، تو بول دیں: کوئی نہیں۔ جب بات مُکَمَّل ہو جائے، بول دیں: اَگلا۔",
+      "اب گھر کی حالت بتائیں۔ جو جو بات صحیح ہے، وہ بول دیں۔ ایک سے زیادہ بھی بول سکتے ہیں: بچے، بزرگ، بیوہ، بیماری، حاملہ خاتون، یا اکیلا اکیلی۔ اگر ان میں سے کوئی نہیں، تو بول دیں: کوئی نہیں۔ جب بات مکمل ہو جائے، بول دیں: اگلا۔",
     "Aap Karachi ke kis ilaqay mein rehte hain? Ilaqay ka naam ya number bol dein.":
-      "آپ کَراچی کے کِس عِلاقے میں رہتے ہیں؟ عِلاقے کا نام یا نَمْبَر بول دیں۔",
+      "آپ کراچی کے کس علاقے میں رہتے ہیں؟ علاقے کا نام یا نمبر بول دیں۔",
     "Pehle apna naam bol dein. Phir main aap ka mobile number poochungi. Likhna chahein to neeche likh bhi sakte hain.":
-      "پہلے اَپنا نام بول دیں۔ پھر میں آپ کا موبائل نَمْبَر پوچھوں گی۔ لِکھنا چاہیں تو نیچے لِکھ بھی سکتے ہیں۔",
+      "پہلے اپنا نام بول دیں۔ پھر میں آپ کا موبائل نمبر پوچھوں گی۔ لکھنا چاہیں تو نیچے لکھ بھی سکتے ہیں۔",
     "Ye aap ki darkhwast hai. Main isay bol kar suna rahi hun.":
-      "یہ آپ کی دَرخْواست ہے۔ میں اِسے بول کر سُنا رہی ہوں۔",
+      "یہ آپ کی درخواست ہے۔ میں اسے بول کر سنا رہی ہوں۔",
     "Aakhri dafa dekh lein. Sab theek hai to bol dein: Manzoor, bhej dein. Badalna ho to bol dein: Badlein.":
-      "آخِری جائِزہ ہے۔ سب ٹھیک ہے تو بول دیں: مَنظُور، بھیج دیں۔ بَدَلنا ہو تو بول دیں: بَدلیں۔",
+      "آخری جائزہ ہے۔ سب ٹھیک ہے تو بول دیں: منظور، بھیج دیں۔ بدلنا ہو تو بول دیں: بدلیں۔",
     "Ab apna mobile number ahista ahista ek ek number karke bol dein.":
-      "اب اَپنا موبائل نَمْبَر آہِستہ آہِستہ، ایک ایک نَمْبَر کر کے بول دیں۔",
+      "اب اپنا موبائل نمبر آہستہ آہستہ، ایک ایک نمبر کر کے بول دیں۔",
     "Theek hai. Teen minute tak bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein.":
-      "ٹھیک ہے۔ تین مِنَٹ تک بولتے رہیں۔ بات مُکَمَّل ہو جائے تو اَگلا یا بَس بول دیں۔",
+      "ٹھیک ہے۔ تین منٹ تک بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں۔",
     "Bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein.":
-      "بولتے رہیں۔ بات مُکَمَّل ہو جائے تو اَگلا یا بَس بول دیں۔",
+      "بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں۔",
     "Theek hai. Teen minute tak bolte rahein. Baat mukammal ho jaye to Agla ya Bas bol dein, ya yehi button dobara daba dein.":
-      "ٹھیک ہے۔ تین مِنَٹ تک بولتے رہیں۔ بات مُکَمَّل ہو جائے تو اَگلا یا بَس بول دیں، یا یہی بَٹَن دوبارہ دَبا دیں۔",
+      "ٹھیک ہے۔ تین منٹ تک بولتے رہیں۔ بات مکمل ہو جائے تو اگلا یا بس بول دیں، یا یہی بٹن دوبارہ دبا دیں۔",
   };
   function ensureAudioContext() {
     try {
